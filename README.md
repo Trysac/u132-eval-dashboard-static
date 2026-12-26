@@ -29,6 +29,15 @@ const runs = [
 const html = renderHtml(buildDashboard(runs, { baseline: 'base' }));
 ```
 
+## Command line
+
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js --baseline <model> --out dashboard.html runs.json
+```
+
 ## Public API
 
 - `buildDashboard(runs: EvalRun[], opts: DashboardOptions): Dashboard`: Analyzes evaluation runs. Throws `DashboardError` (codes: `unknown_baseline`, `invalid_value`, `invalid_run`, `too_many_runs`, `too_many_metrics`, `invalid_options`) on validation failure.
